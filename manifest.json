@@ -1,0 +1,10 @@
+{
+  "name": "ZAWYAN AI ASSISTANT",
+  "short_name": "ZAWYAN AI",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "آپ کا ذاتی AI معاون"
+}

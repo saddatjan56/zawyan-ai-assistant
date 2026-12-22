@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="ZAWYAN AI ASSISTANT - Personal AI workspace">
+<link rel="manifest" href="manifest.json">
+<title>ZAWYAN AI ASSISTANT</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#293951;--text:#f4f7fb;--muted:#a9b7ca;--accent:#38d6b0;--accent2:#7aa7ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101d31);color:var(--text);font-family:system-ui,"Noto Nastaliq Urdu",Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#101827ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07111f;font-weight:900;font-size:20px}.brand strong{display:block;font-size:15px;letter-spacing:.4px}.brand small{color:var(--muted)}
+.status{font-size:11px;color:var(--accent);border:1px solid #286b62;padding:6px 9px;border-radius:20px}
+main{max-width:850px;margin:auto;padding:18px 14px 110px}
+.welcome{padding:20px;border:1px solid var(--line);background:linear-gradient(135deg,#16243a,#111b2d);border-radius:22px;margin:8px 0 16px}
+.welcome h1{font-size:22px;margin:0 0 8px}.welcome p{color:var(--muted);line-height:1.8;margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tile{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:15px;text-align:right;color:var(--text);min-height:88px;cursor:pointer}
+.tile b{display:block;margin-bottom:5px}.tile span{font-size:12px;color:var(--muted)}
+.section{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:15px;margin:14px 0}
+.section h2{font-size:16px;margin:0 0 12px}
+#messages{display:flex;flex-direction:column;gap:10px;min-height:145px;max-height:42vh;overflow:auto;padding:4px}
+.msg{max-width:88%;padding:11px 13px;border-radius:15px;line-height:1.7;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-start;background:#1e4260;border:1px solid #315b7b}.bot{align-self:flex-end;background:#1b2d3c;border:1px solid #2d4b55}
+.composer{display:flex;gap:8px;margin-top:12px}.composer input[type=text]{flex:1;min-width:0;background:#0c1727;border:1px solid var(--line);border-radius:13px;color:white;padding:13px;font-size:14px}
+button,.filebtn{border:0;border-radius:12px;padding:11px 13px;background:var(--accent);color:#071720;font-weight:700;cursor:pointer}
+button.secondary,.filebtn.secondary{background:#26374f;color:var(--text);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+input[type=file]{display:none}.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
+label.row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:10px;font-size:14px}
+select,input[type=password],input[type=tel]{background:#0c1727;border:1px solid var(--line);color:white;padding:10px;border-radius:10px;max-width:55%}
+footer{position:fixed;bottom:0;left:0;right:0;background:#101827ed;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:6}
+footer button{width:min(850px,100%);background:#1b2d42;color:var(--text);border:1px solid var(--line)}
+#fileList{font-size:12px;color:var(--accent);line-height:1.8}
+.notice{background:#332b18;border:1px solid #68552a;color:#f4dda3;padding:11px;border-radius:12px;font-size:12px;line-height:1.7}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">Z</div><div><strong>ZAWYAN AI ASSISTANT</strong><small>آپ کا ذاتی معاون</small></div></div>
+ <div class="status" id="netStatus">آن لائن / آف لائن</div>
+</header>
+<main>
+ <div class="welcome">
+  <h1>السلام علیکم! میں زویان ہوں۔</h1>
+  <p>یہ ZAWYAN AI ASSISTANT کا ابتدائی اصل ایپ ڈھانچہ ہے۔ یہاں سے چیٹ، آواز اور فائلوں کا انٹرفیس استعمال کیا جا سکتا ہے۔ مکمل AI سروس جوڑنے کے لیے محفوظ سرور درکار ہوگا۔</p>
+ </div>
+ <div class="grid">
+  <button class="tile" onclick="go('chat')"><b>💬 چیٹ</b><span>معاون سے بات کریں</span></button>
+  <button class="tile" onclick="startVoice()"><b>🎙️ آواز</b><span>بول کر پیغام لکھوائیں</span></button>
+  <button class="tile" onclick="document.getElementById('files').click()"><b>📎 فائلیں</b><span>تصویر یا دستاویز منتخب کریں</span></button>
+  <button class="tile" onclick="go('settings')"><b>🔐 اجازتیں</b><span>رازداری اور کنٹرول</span></button>
+ </div>
+ <section class="section" id="chat">
+  <h2>چیٹ اسسٹنٹ</h2>
+  <div id="messages">
+   <div class="msg bot">خوش آمدید! اپنا پیغام لکھیں۔ فی الحال یہ بنیادی انٹرفیس ہے؛ حقیقی AI جواب دینے کے لیے سرور/API کنکشن ابھی شامل نہیں کیا گیا۔</div>
+  </div>
+  <div class="composer">
+   <input id="prompt" type="text" placeholder="اپنا پیغام لکھیں..." autocomplete="off">
+   <button onclick="sendMessage()">بھیجیں</button>
+  </div>
+  <div class="actions">
+   <label class="filebtn secondary" for="files">فائل منتخب کریں</label>
+   <button class="secondary" onclick="startVoice()">🎙️ بولیں</button>
+   <button class="secondary" onclick="clearChat()">چیٹ صاف کریں</button>
+   <input id="files" type="file" accept="image/*,application/pdf,.doc,.docx,.txt,.xlsx,.csv,video/*" multiple>
+  </div>
+  <div id="fileList"></div>
+  <p class="hint">منتخب فائلیں ابھی صرف اس صفحے میں دکھائی جاتی ہیں؛ کسی سرور پر اپ لوڈ نہیں ہوتیں۔</p>
+ </section>
+ <section class="section" id="settings">
+  <h2>رازداری اور اجازتوں کا مرکز</h2>
+  <div class="notice">اہم: یہ ابتدائی ورژن آپ کے فون کی فائلیں، رابطے، تصاویر یا پاس ورڈ خود سے نہیں پڑھتا۔ ہر اجازت آپ کے واضح عمل اور فون کے نظام کے ذریعے ہی دی جائے گی۔</div>
+  <label class="row"><span>مائیکروفون</span><span>صرف آپ کے بٹن دبانے پر</span></label>
+  <label class="row"><span>تصاویر اور فائلیں</span><span>صرف منتخب فائل</span></label>
+  <label class="row"><span>پاس ورڈ محفوظ خانہ</span><span>ابھی فعال نہیں</span></label>
+  <label class="row"><span>موبائل / کمپیوٹر کنٹرول</span><span>ابھی منسلک نہیں</span></label>
+  <p class="hint">اپنے اکاؤنٹ کا پاس ورڈ اس ڈیمو یا چیٹ میں محفوظ نہ کریں۔ اصل ورژن میں محفوظ لاگ اِن اور خفیہ کردہ ڈیٹا بیس بنایا جائے گا۔</p>
+ </section>
+ <section class="section">
+  <h2>انسٹالیشن</h2>
+  <p class="hint">اگر یہ ایپ کسی محفوظ HTTPS ویب سائٹ پر ہوسٹ ہو تو براؤزر کے مینو سے “Add to Home screen” منتخب کریں۔ آف لائن بنیادی صفحہ سروس ورکر کے ذریعے کھل سکتا ہے۔</p>
+  <button class="secondary" onclick="installApp()" id="installBtn" style="display:none">ایپ انسٹال کریں</button>
+ </section>
+</main>
+<footer><button onclick="window.scrollTo({top:0,behavior:'smooth'})">ZAWYAN AI ASSISTANT — ہوم</button></footer>
+<script>
+const messages=document.getElementById('messages');
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;}
+function sendMessage(){const input=document.getElementById('prompt');const value=input.value.trim();if(!value)return;addMsg(value,'me');input.value='';setTimeout(()=>addMsg('آپ کا پیغام اس ایپ میں درج ہو گیا ہے۔ حقیقی AI جواب کے لیے محفوظ سرور اور AI سروس کا کنکشن اگلے مرحلے میں شامل کرنا ہوگا۔','bot'),250);}
+document.getElementById('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+function clearChat(){messages.innerHTML='';addMsg('چیٹ صاف کر دی گئی۔ نیا پیغام لکھیں۔','bot');}
+document.getElementById('files').addEventListener('change',e=>{const list=document.getElementById('fileList');list.innerHTML='';[...e.target.files].forEach(f=>{const p=document.createElement('div');p.textContent='📄 '+f.name+' ('+Math.round(f.size/1024)+' KB)';list.appendChild(p);});});
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addMsg('آپ کے براؤزر میں آواز سے لکھنے کی سہولت دستیاب نہیں۔ Chrome کے تازہ ورژن میں دوبارہ کوشش کریں۔','bot');return;}const r=new SR();r.lang='ur-PK';r.interimResults=false;r.onresult=e=>{document.getElementById('prompt').value=e.results[0][0].transcript;};r.onerror=()=>addMsg('آواز سننے میں مسئلہ آیا۔ مائیکروفون کی اجازت چیک کریں۔','bot');r.start();}
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='inline-block';});
+async function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
+function network(){document.getElementById('netStatus').textContent=navigator.onLine?'آن لائن':'آف لائن';}
+window.addEventListener('online',network);window.addEventListener('offline',network);network();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
