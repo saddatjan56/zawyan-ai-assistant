@@ -1,464 +1,255 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#101827">
 <meta name="description" content="ZAWYAN AI ASSISTANT">
 <link rel="manifest" href="manifest.json">
 <title>ZAWYAN AI ASSISTANT</title>
-
 <style>
+:root{--bg:#0b1220;--panel:#121d30;--line:#293951;--text:#f4f7fb;--muted:#a9b7ca;--accent:#38d6b0}
 *{box-sizing:border-box}
-body{
-margin:0;background:#0b1220;color:#f4f7fb;
-font-family:Arial,sans-serif;min-height:100vh;
-}
-header{
-background:#121d30;padding:15px;
-display:flex;justify-content:space-between;
-align-items:center;border-bottom:1px solid #293951;
-}
-.logo{color:#38d6b0;font-size:21px;font-weight:bold}
-button{
-border:0;border-radius:10px;padding:12px;
-background:#176b62;color:white;cursor:pointer;
-}
-.container{display:flex;min-height:calc(100vh - 65px)}
-.sidebar{
-width:250px;background:#121d30;padding:15px;
-border-left:1px solid #293951;
-}
-.sidebar button{width:100%;margin-bottom:10px}
-.history-item{
-background:#1b2d42;padding:12px;
-margin:7px 0;border-radius:9px;cursor:pointer;
-overflow-wrap:anywhere;
-}
-.main{
-flex:1;display:flex;flex-direction:column;
-min-width:0;min-height:calc(100vh - 65px);
-}
-.welcome{text-align:center;padding:35px 10px}
-.welcome h1{color:#38d6b0}
-#messages{
-flex:1;overflow-y:auto;padding:15px;
-}
-.msg{
-max-width:850px;margin:12px auto;
-padding:14px;border-radius:13px;
-line-height:1.8;white-space:pre-wrap;
-overflow-wrap:anywhere;
-}
-.user{background:#145c56}
-.ai{background:#182b40}
-.composer{
-position:sticky;bottom:0;
-background:#121d30;padding:12px;
-border-top:1px solid #293951;
-}
-.inputbox{
-max-width:900px;margin:auto;
-display:flex;gap:7px;align-items:center;
-background:#1b2d42;padding:8px;border-radius:14px;
-}
-textarea{
-flex:1;min-width:0;resize:none;
-background:transparent;border:0;outline:none;
-color:white;font-size:16px;padding:10px;
-min-height:45px;max-height:130px;
-}
-.icon{background:#30445e;padding:12px}
-.send{background:#087d68}
-.small{text-align:center;color:#91a5bd;font-size:11px;padding-top:8px}
-#file{display:none}
-#fileList{color:#38d6b0;font-size:12px;padding:8px}
-.settings{
-display:none;position:fixed;inset:0;
-background:#000b;align-items:center;
-justify-content:center;padding:15px;z-index:10;
-}
-.panel{
-background:#15243a;padding:22px;
-border-radius:15px;width:100%;max-width:450px;
-max-height:90vh;overflow:auto;
-}
-.panel input,.panel select{
-width:100%;padding:12px;margin:8px 0;
-background:#0b1220;color:white;
-border:1px solid #42536b;border-radius:8px;
-}
-.panel button{width:100%;margin-top:10px}
-.close{background:#963e43}
-.status{font-size:11px;color:#38d6b0}
-@media(max-width:650px){
-.sidebar{display:none}
-.msg{max-width:96%}
-}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101d31);color:var(--text);font-family:system-ui,"Noto Nastaliq Urdu",Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#101827ee;border-bottom:1px solid var(--line);padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#7aa7ff);display:grid;place-items:center;color:#07111f;font-weight:900;font-size:20px}
+.brand strong{display:block}
+.brand small,.hint{color:var(--muted)}
+.status{font-size:11px;color:var(--accent);border:1px solid #286b62;padding:6px 9px;border-radius:20px}
+main{max-width:850px;margin:auto;padding:16px 14px 100px}
+.section,.welcome{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:15px;margin:13px 0}
+.welcome{background:linear-gradient(135deg,#16243a,#111b2d)}
+h1{font-size:21px;margin:0 0 7px}
+h2{font-size:16px;margin:0 0 12px}
+.welcome p,.hint{font-size:13px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tile,button,.filebtn{border:0;border-radius:12px;padding:12px;background:var(--accent);color:#071720;font-weight:700;cursor:pointer}
+.tile{background:var(--panel);border:1px solid var(--line);color:var(--text);text-align:right;min-height:75px}
+.tile span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+#messages{display:flex;flex-direction:column;gap:9px;min-height:140px;max-height:48vh;overflow:auto;padding:4px}
+.msg{max-width:90%;padding:11px 13px;border-radius:14px;line-height:1.75;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-start;background:#1e4260}
+.bot{align-self:flex-end;background:#1b2d3c;border:1px solid #2d4b55}
+.composer{display:flex;gap:8px;margin-top:12px}
+.composer input{flex:1;min-width:0;background:#0c1727;border:1px solid var(--line);border-radius:12px;color:white;padding:13px;font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.secondary,.filebtn{background:#26374f;color:var(--text);border:1px solid var(--line)}
+input[type=file]{display:none}
+#fileList{font-size:12px;color:var(--accent);line-height:1.8}
+.hint{margin:8px 0 0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#101827ed;border-top:1px solid var(--line);padding:10px 14px;display:flex;justify-content:center}
+footer button{width:min(850px,100%);background:#1b2d42;color:var(--text);border:1px solid var(--line)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">✦ ZAWYAN AI</div>
-<div>
-<span class="status" id="network">آن لائن</span>
-<button onclick="openSettings()">⚙</button>
+<div class="brand">
+<div class="logo">Z</div>
+<div><strong>ZAWYAN AI ASSISTANT</strong><small>آپ کا ذاتی معاون</small></div>
 </div>
+<div class="status" id="netStatus">آن لائن</div>
 </header>
 
-<div class="container">
-
-<aside class="sidebar">
-<button onclick="newChat()">＋ نئی چیٹ</button>
-<h3>چیٹ ہسٹری</h3>
-<div id="history"></div>
-<hr>
-<button onclick="openSettings()">Master Owner Control</button>
-</aside>
-
-<main class="main">
-
-<div class="welcome" id="welcome">
-<h1>السلام علیکم!</h1>
-<h2>میں ZAWYAN AI ہوں</h2>
-<p>آپ کا ذاتی ذہین معاون</p>
+<main>
+<div class="welcome">
+<h1>السلام علیکم! میں زویان ہوں۔</h1>
+<p>آپ کا ذاتی AI معاون۔ پیغام لکھیں اور حقیقی AI جواب حاصل کریں۔</p>
 </div>
 
-<div id="messages"></div>
+<div class="grid">
+<button class="tile" onclick="go('chat')"><b>💬 چیٹ</b><span>AI سے بات کریں</span></button>
+<button class="tile" onclick="startVoice()"><b>🎙️ آواز</b><span>بول کر پیغام لکھوائیں</span></button>
+<button class="tile" onclick="document.getElementById('files').click()"><b>📎 فائلیں</b><span>تصویر یا PDF منتخب کریں</span></button>
+<button class="tile" onclick="go('settings')"><b>🔐 اجازتیں</b><span>رازداری کی معلومات</span></button>
+</div>
+
+<section class="section" id="chat">
+<h2>چیٹ اسسٹنٹ</h2>
+<div id="messages">
+<div class="msg bot">السلام علیکم! میں ZAWYAN AI ہوں۔ آپ کیا جاننا چاہتے ہیں؟</div>
+</div>
 
 <div class="composer">
-
-<div class="inputbox">
-
-<button class="icon" onclick="document.getElementById('file').click()">📎</button>
-
-<input type="file" id="file" multiple onchange="selectFiles(this)">
-
-<textarea id="prompt" placeholder="اپنا پیغام لکھیں..." onkeydown="handleKey(event)"></textarea>
-
-<button class="icon" onclick="voiceInput()">🎤</button>
-
-<button class="send" onclick="sendMessage()">➤</button>
-
+<input id="prompt" type="text" placeholder="اپنا پیغام لکھیں..." autocomplete="off">
+<button id="sendBtn" onclick="sendMessage()">بھیجیں</button>
 </div>
 
+<div class="actions">
+<label class="filebtn secondary" for="files">فائل منتخب کریں</label>
+<button class="secondary" onclick="startVoice()">🎙️ بولیں</button>
+<button class="secondary" onclick="clearChat()">چیٹ صاف کریں</button>
+<input id="files" type="file" accept="image/*,application/pdf" multiple>
+</div>
 <div id="fileList"></div>
+<p class="hint">تصاویر اور PDF ہی اس وقت AI کو بھیجی جا سکتی ہیں۔</p>
+</section>
 
-<div class="small">ZAWYAN AI ASSISTANT</div>
-
-</div>
+<section class="section" id="settings">
+<h2>رازداری اور کنکشن</h2>
+<p class="hint">AI کنکشن: Cloudflare Worker۔ API Keys سرور پر رہتی ہیں، اس صفحے میں محفوظ نہیں۔ یہ ورژن آپ کے فون کی فائلیں یا رابطے خود سے نہیں پڑھتا۔</p>
+<p class="hint">Worker URL: <span dir="ltr">rough-union-a426.saddatjan56.workers.dev</span></p>
+</section>
 </main>
-</div>
 
-<div class="settings" id="settings">
-<div class="panel">
-
-<h2>⚙ Master Owner Control</h2>
-
-<h3>AI Connection</h3>
-
-<label>Cloudflare Worker URL</label>
-<input id="workerUrl" placeholder="https://your-worker.workers.dev">
-
-<label>زبان</label>
-<select id="language">
-<option value="Urdu">اردو</option>
-<option value="Roman Urdu">Roman Urdu</option>
-<option value="English">English</option>
-<option value="Arabic">العربية</option>
-<option value="Pashto">Pashto</option>
-<option value="Indonesian">Indonesian</option>
-<option value="Filipino">Filipino</option>
-</select>
-
-<label>AI Name</label>
-<input id="assistantName" value="ZAWYAN AI">
-
-<button onclick="saveSettings()">Save Settings</button>
-<button class="close" onclick="closeSettings()">Close</button>
-
-<p style="font-size:12px;color:#aabbd0">
-API Key یہاں مت لکھیں۔ اسے Cloudflare Worker میں محفوظ رکھیں۔
-</p>
-
-</div>
-</div>
+<footer>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">ZAWYAN AI ASSISTANT — ہوم</button>
+</footer>
 
 <script>
+const WORKER_URL='https://rough-union-a426.saddatjan56.workers.dev';
 
-const $ = id => document.getElementById(id);
-
-let config = {
-worker:localStorage.getItem("z_worker") || "",
-language:localStorage.getItem("z_language") || "Urdu",
-name:localStorage.getItem("z_name") || "ZAWYAN AI"
-};
-
-let currentChat=[];
-let chats=JSON.parse(localStorage.getItem("z_chats") || "[]");
+const messages=document.getElementById('messages');
+let history=[];
 let selectedFiles=[];
-let busy=false;
-
-$("workerUrl").value=config.worker;
-$("language").value=config.language;
-$("assistantName").value=config.name;
-
-function openSettings(){
-$("settings").style.display="flex";
-}
-
-function closeSettings(){
-$("settings").style.display="none";
-}
-
-function saveSettings(){
-config.worker=$("workerUrl").value.trim();
-config.language=$("language").value;
-config.name=$("assistantName").value.trim() || "ZAWYAN AI";
-
-localStorage.setItem("z_worker",config.worker);
-localStorage.setItem("z_language",config.language);
-localStorage.setItem("z_name",config.name);
-
-closeSettings();
-alert("Settings Saved");
-}
-
-function addMessage(role,text){
-$("welcome").style.display="none";
-
-const div=document.createElement("div");
-div.className="msg "+(role==="user"?"user":"ai");
-div.textContent=text;
-
-$("messages").appendChild(div);
-$("messages").scrollTop=$("messages").scrollHeight;
-}
-
-function renderHistory(){
-$("history").innerHTML="";
-
-chats.forEach((chat,index)=>{
-const item=document.createElement("div");
-item.className="history-item";
-item.textContent=chat.title;
-
-item.onclick=()=>loadChat(index);
-
-$("history").appendChild(item);
-});
-}
-
-function saveChat(){
-if(!currentChat.length)return;
-
-const first=currentChat.find(x=>x.role==="user");
-if(!first)return;
-
-const title=first.content.substring(0,35);
-
-chats.unshift({
-title:title,
-messages:[...currentChat]
-});
-
-chats=chats.slice(0,30);
-
-localStorage.setItem("z_chats",JSON.stringify(chats));
-renderHistory();
-}
-
-function newChat(){
-saveChat();
-currentChat=[];
-$("messages").innerHTML="";
-$("welcome").style.display="block";
-}
-
-function loadChat(index){
-currentChat=[...chats[index].messages];
-$("messages").innerHTML="";
-$("welcome").style.display="none";
-
-currentChat.forEach(m=>{
-addMessage(m.role,m.content);
-});
-}
-
-function handleKey(e){
-if(e.key==="Enter"&&!e.shiftKey){
-e.preventDefault();
-sendMessage();
-}
-}
-
-function selectFiles(input){
-selectedFiles=Array.from(input.files);
-
-$("fileList").textContent=
-selectedFiles.map(f=>"📎 "+f.name).join(" | ");
-}
-
-function fileToBase64(file){
-return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-
-reader.onload=()=>resolve(reader.result.split(",")[1]);
-reader.onerror=reject;
-
-reader.readAsDataURL(file);
-});
-}
-
-async function sendMessage(){
-
-if(busy)return;
-
-const text=$("prompt").value.trim();
-
-if(!text&&!selectedFiles.length)return;
-
-if(!config.worker){
-openSettings();
-alert("پہلے Cloudflare Worker URL شامل کریں۔");
-return;
-}
-
-busy=true;
-
-const files=[...selectedFiles];
-
-addMessage("user",text || "براہ کرم میری فائل دیکھیں۔");
-
-currentChat.push({
-role:"user",
-content:text || "براہ کرم میری فائل دیکھیں۔"
-});
-
-$("prompt").value="";
-$("file").value="";
-$("fileList").textContent="";
-selectedFiles=[];
-
-const loading=document.createElement("div");
-loading.className="msg ai";
-loading.textContent="ZAWYAN AI جواب تیار کر رہا ہے...";
-$("messages").appendChild(loading);
 
 try{
+history=JSON.parse(localStorage.getItem('zawyan_history')||'[]');
+history.forEach(m=>addMsg(m.content,m.role==='user'?'me':'bot',false));
+}catch(e){history=[];}
 
-const encodedFiles=await Promise.all(
-files.map(async file=>({
-name:file.name,
-type:file.type,
-data:await fileToBase64(file)
-}))
-);
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
 
-const response=await fetch(config.worker,{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-message:text || "میری فائل کا جائزہ لیں۔",
-language:config.language,
-history:currentChat.slice(-20),
-files:encodedFiles
-})
+function addMsg(text,who,save=true){
+const d=document.createElement('div');
+d.className='msg '+who;
+d.textContent=text;
+messages.appendChild(d);
+messages.scrollTop=messages.scrollHeight;
+if(save){
+history.push({role:who==='me'?'user':'model',content:text});
+history=history.slice(-30);
+localStorage.setItem('zawyan_history',JSON.stringify(history));
+}
+return d;
+}
+
+async function toBase64(file){
+return new Promise((resolve,reject)=>{
+const r=new FileReader();
+r.onload=()=>resolve(String(r.result).split(',')[1]);
+r.onerror=reject;
+r.readAsDataURL(file);
+});
+}
+
+document.getElementById('files').addEventListener('change',e=>{
+selectedFiles=[...e.target.files].slice(0,3);
+const list=document.getElementById('fileList');
+list.textContent=selectedFiles.map(f=>'📎 '+f.name).join('، ');
 });
 
-if(!response.ok){
-throw new Error("Server Error: "+response.status);
-}
+async function sendMessage(){
+const input=document.getElementById('prompt');
+const btn=document.getElementById('sendBtn');
+const value=input.value.trim();
 
-const data=await response.json();
+if(!value&&!selectedFiles.length)return;
 
-const answer=data.reply || data.response || data.text;
-
-if(!answer){
-throw new Error("AI جواب موصول نہیں ہوا۔");
-}
-
-loading.remove();
-
-addMessage("assistant",answer);
-
-currentChat.push({
-role:"assistant",
-content:answer
-});
-
-saveChat();
-
-}catch(error){
-
-loading.remove();
-
-addMessage(
-"assistant",
-"کنکشن میں مسئلہ ہے: "+error.message
-);
-
-}finally{
-busy=false;
-}
-
-}
-
-function voiceInput(){
-
-const SpeechRecognition=
-window.SpeechRecognition ||
-window.webkitSpeechRecognition;
-
-if(!SpeechRecognition){
-alert("آپ کے براؤزر میں Voice Input دستیاب نہیں۔");
+if(!navigator.onLine){
+addMsg('انٹرنیٹ کنکشن دستیاب نہیں۔ آن لائن ہو کر دوبارہ کوشش کریں۔','bot');
 return;
 }
 
-const recognition=new SpeechRecognition();
+addMsg(value||'براہ کرم منسلک فائل دیکھیں۔','me');
+input.value='';
+btn.disabled=true;
+btn.textContent='انتظار کریں...';
 
-recognition.lang="ur-PK";
+const pending=addMsg('ZAWYAN AI جواب تیار کر رہا ہے...','bot',false);
 
-recognition.onresult=e=>{
-$("prompt").value=e.results[0][0].transcript;
+try{
+const files=[];
+
+for(const f of selectedFiles){
+if(!(f.type.startsWith('image/')||f.type==='application/pdf'))continue;
+if(f.size>8*1024*1024)throw new Error('ہر تصویر یا PDF کا سائز 8 MB سے کم رکھیں۔');
+files.push({name:f.name,type:f.type,data:await toBase64(f)});
+}
+
+selectedFiles=[];
+document.getElementById('files').value='';
+document.getElementById('fileList').textContent='';
+
+const payload={
+message:value,
+language:'Urdu',
+history:history.slice(-20),
+files
 };
 
-recognition.onerror=()=>{
-alert("مائیکروفون کی اجازت چیک کریں۔");
-};
-
-recognition.start();
-
-}
-
-function speak(text){
-const speech=new SpeechSynthesisUtterance(text);
-speech.lang="ur-PK";
-speechSynthesis.speak(speech);
-}
-
-function networkStatus(){
-$("network").textContent=
-navigator.onLine?"آن لائن":"آف لائن";
-}
-
-window.addEventListener("online",networkStatus);
-window.addEventListener("offline",networkStatus);
-
-networkStatus();
-renderHistory();
-
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("./sw.js").catch(()=>{});
+const response=await fetch(WORKER_URL,{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(payload)
 });
+
+const data=await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(data.reply||data.error||('سرور کی خرابی: '+response.status));
 }
 
-</script>
+const answer=data.reply||data.response||data.text;
 
+if(!answer)throw new Error('سرور سے جواب موصول نہیں ہوا۔');
+
+pending.textContent=answer;
+history.push({role:'model',content:answer});
+history=history.slice(-30);
+localStorage.setItem('zawyan_history',JSON.stringify(history));
+
+}catch(err){
+pending.textContent='کنکشن میں مسئلہ: '+(err.message||'Failed to fetch');
+}finally{
+btn.disabled=false;
+btn.textContent='بھیجیں';
+messages.scrollTop=messages.scrollHeight;
+}
+}
+
+document.getElementById('prompt').addEventListener('keydown',e=>{
+if(e.key==='Enter')sendMessage();
+});
+
+function clearChat(){
+messages.innerHTML='';
+history=[];
+localStorage.removeItem('zawyan_history');
+addMsg('نئی چیٹ شروع کریں۔','bot',false);
+}
+
+function startVoice(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!SR){
+addMsg('اس براؤزر میں آواز سے لکھنے کی سہولت دستیاب نہیں۔','bot');
+return;
+}
+
+const r=new SR();
+r.lang='ur-PK';
+r.onresult=e=>{
+document.getElementById('prompt').value=e.results[0][0].transcript;
+};
+r.onerror=()=>addMsg('مائیکروفون کی اجازت چیک کریں۔','bot');
+r.start();
+}
+
+function network(){
+document.getElementById('netStatus').textContent=navigator.onLine?'آن لائن':'آف لائن';
+}
+
+window.addEventListener('online',network);
+window.addEventListener('offline',network);
+network();
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
 </body>
 </html>
