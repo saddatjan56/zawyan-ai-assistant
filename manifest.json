@@ -1,10 +1,33 @@
 {
+  "id": "./",
   "name": "ZAWYAN AI ASSISTANT",
-  "short_name": "ZAWYAN AI",
+  "short_name": "Zawyan AI",
+  "description": "Your Personal AI Assistant and Smart Workspace",
+  "lang": "en",
+  "dir": "auto",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "description": "آپ کا ذاتی AI معاون"
+  "theme_color": "#0b1220",
+  "categories": [
+    "productivity",
+    "utilities",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
